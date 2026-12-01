@@ -364,7 +364,7 @@ export const createSwapService = (opts: SwapServiceOptions) => {
     return { txid: r.txid, amount: r.amount.toString() };
   };
 
-  /** Close prices over a window, as sats per whole token (the `market` series: the mid, what the stats price is). */
+  /** Close prices over a window, as sats per whole token (the `fill` series: trade prices; open-exchange 0.25 removed `market`). */
   const candles = async (
     tokenId: string,
     dec: number,
@@ -372,7 +372,7 @@ export const createSwapService = (opts: SwapServiceOptions) => {
     from: number,
     to: number,
   ): Promise<SwapCandle[]> => {
-    const rows = await requireClient().candles(tokenId, { tf, from, to, series: 'market' });
+    const rows = await requireClient().candles(tokenId, { tf, from, to, series: 'fill' });
     return rows
       .map((c) => ({ t: c.t, close: satsPerWholeToken(c.c, dec) }))
       .filter((c) => Number.isFinite(c.close) && c.close > 0);
