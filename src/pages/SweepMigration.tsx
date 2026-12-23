@@ -276,12 +276,22 @@ export const SweepMigration = () => {
         const inputs = await prepareSweepInputs(apiContext, toSweepInputs(selectedOutputs));
         const ordKey = PrivateKey.fromWif(legacyKeys.ordWif);
         const resp = await sweepOrdinals.execute(apiContext, { inputs, keys: inputs.map(() => ordKey) });
-        results.push({
-          type: 'ordinals',
-          label: `Ordinals (${selection.selectedOrdinals.size})`,
-          txid: resp.txid,
-          error: resp.error,
-        });
+        const left = resp.left ?? [];
+        if (resp.txid || resp.error) {
+          results.push({
+            type: 'ordinals',
+            label: `Ordinals (${resp.txid ? selectedOutputs.length - left.length : selectedOutputs.length})`,
+            txid: resp.txid,
+            error: resp.error,
+          });
+        }
+        if (left.length > 0) {
+          results.push({
+            type: 'ordinals',
+            label: `Not swept (${left.length})`,
+            error: left.map((l) => `${l.outpoint}: ${l.reason}`).join('\n'),
+          });
+        }
       } catch (err) {
         results.push({ type: 'ordinals', label: 'Ordinals', error: String(err) });
       }

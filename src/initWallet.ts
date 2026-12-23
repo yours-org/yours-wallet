@@ -13,7 +13,7 @@ import { createAssetPermissionModules } from '@1sat/permission-module';
 import { createColorModule } from '@bsv/color-permission-module';
 import type { WalletInterface } from '@bsv/sdk';
 import { ChromeStorageService } from './services/ChromeStorage.service';
-import { chainOf, colorOverlayDefaultOf, endpointsOf } from './utils/constants';
+import { chainOf, colorOverlayDefaultOf, endpointsOf, opnsOverlayOf } from './utils/constants';
 import type { Account, StorageConfig } from './services/types/chromeStorage.types';
 import { decrypt } from './utils/crypto';
 import type { Keys } from './utils/keys';
@@ -256,7 +256,7 @@ export const initWallet = async (
   //    LocalWalletPermissionsManager for basket/cert/spending grants.
   const permissionStore = new IndexedDbPermissionStore({ scope: 'yours-wallet' });
 
-  // 4. Build per-asset permission modules (1sat / opns / bsv21 / lock).
+  // 4. Build per-asset permission modules (1sat / bsv21 / lock).
   //    Shared toolkit; separate BRC-99 scheme ids. Base wallet is used for
   //    internal apply crypto so createSignature does not re-prompt.
   const assetModules = createAssetPermissionModules({
@@ -474,9 +474,11 @@ export const initWallet = async (
   // Collect the transaction-delivery box at the messagebox of every BRC-169
   // handle the wallet holds: once now, then on a timer (fire-and-forget).
   // 1Color receipts go first to each token's overlay, resolved as for sends:
-  // the Settings > Token overlays override, else the chain default.
+  // the Settings > Token overlays override, else the chain default. OpNS names
+  // go first to the chain's name overlay.
   const syncHandleInboxes = createHandleInboxSync(actionCtx, {
     overlayFor: (assetId) => colorProvider.resolveOrigin(assetId),
+    opnsOverlay: opnsOverlayOf(chain),
   });
   void syncHandleInboxes();
   const handleInboxTimer = setInterval(() => void syncHandleInboxes(), HANDLE_INBOX_SYNC_INTERVAL_MS);

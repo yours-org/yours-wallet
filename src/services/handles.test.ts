@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import type { OneSatContext } from '@1sat/actions';
 import type { HandleResolution } from '@1sat/client';
+import { opnsOverlayOf } from '../utils/constants';
 import { autoDefaultHandle, createHandleInboxSync, type HeldHandle } from './handles';
 
 const ctx = { wallet: {} } as unknown as OneSatContext;
@@ -56,6 +57,28 @@ describe('createHandleInboxSync', () => {
     await sync();
     expect(calls).toEqual([{ messageboxUrl: 'https://alice.a.example' }, { messageboxUrl: 'https://alice.a.example' }]);
     expect(resolves).toBe(1);
+  });
+
+  test('the name overlay is passed through when set, and absent when not', async () => {
+    const run = async (opnsOverlay?: string) => {
+      const calls: unknown[] = [];
+      await createHandleInboxSync(ctx, {
+        opnsOverlay,
+        listHandles: async () => [held('alice', 'a.example')],
+        resolveHandle: async () => resolution('https://alice.a.example'),
+        syncInbox: async (_c, input) => {
+          calls.push(input);
+          return { received: [], skipped: [] };
+        },
+      })();
+      return calls;
+    };
+    expect(await run(opnsOverlayOf('main'))).toEqual([
+      { messageboxUrl: 'https://alice.a.example', opnsOverlay: 'https://names.shruggr.cloud' },
+    ]);
+    const [without] = await run(opnsOverlayOf('test'));
+    expect(without).toEqual({ messageboxUrl: 'https://alice.a.example' });
+    expect('opnsOverlay' in (without as object)).toBe(false);
   });
 
   test('a handle that does not resolve is skipped; the others still sync', async () => {

@@ -76,12 +76,22 @@ export type HandleInboxSyncOptions = {
    * override from Settings > Token overlays, else the chain default).
    */
   overlayFor?: (assetId: string) => Promise<string | undefined>;
+  /**
+   * The OpNS name overlay received names are checked with and submitted to;
+   * passed through to `syncTransactionInbox`. Without it, name notices stay in
+   * the mailbox.
+   */
+  opnsOverlay?: string;
   /** For tests: stand-ins for the certificate listing, BRC-169 resolution and the inbox action. */
   listHandles?: (wallet: OneSatContext['wallet']) => Promise<HeldHandle[]>;
   resolveHandle?: (handle: string) => Promise<HandleResolution>;
   syncInbox?: (
     ctx: OneSatContext,
-    input: { messageboxUrl: string; overlayFor?: (assetId: string) => Promise<string | undefined> },
+    input: {
+      messageboxUrl: string;
+      overlayFor?: (assetId: string) => Promise<string | undefined>;
+      opnsOverlay?: string;
+    },
   ) => ReturnType<typeof syncTransactionInbox.execute>;
 };
 
@@ -131,6 +141,7 @@ export const createHandleInboxSync = (ctx: OneSatContext, opts: HandleInboxSyncO
           const result = await sync(ctx, {
             messageboxUrl,
             ...(opts.overlayFor ? { overlayFor: opts.overlayFor } : {}),
+            ...(opts.opnsOverlay ? { opnsOverlay: opts.opnsOverlay } : {}),
           });
           if (result.error) {
             console.error(`[handles] transaction inbox sync at ${messageboxUrl} failed:`, result.error);

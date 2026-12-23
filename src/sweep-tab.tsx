@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import ReactDOM from 'react-dom/client';
 import { SweepApp, configureServices, type LegacyKeys } from '@1sat/sweep-ui';
 import { createChromeCWI } from '@1sat/wallet-browser';
-import { chainOf, endpointsOf } from './utils/constants';
+import { chainOf, endpointsOf, opnsOverlayOf } from './utils/constants';
 import { NetWork } from './services/types/provider.types';
 import { decrypt } from './utils/crypto';
 import './sweep-tab.css';
@@ -17,6 +17,7 @@ function SweepTab() {
   const [keys, setKeys] = useState<LegacyKeys | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [opnsOverlay, setOpnsOverlay] = useState<string | undefined>();
   const [wallet] = useState(() => createChromeCWI());
 
   useEffect(() => {
@@ -26,6 +27,7 @@ function SweepTab() {
       const accounts = stored.accounts as Record<string, { network?: NetWork }> | undefined;
       const chain = chainOf(selected && accounts ? accounts[selected]?.network : undefined);
       configureServices(endpointsOf(chain).services);
+      setOpnsOverlay(opnsOverlayOf(chain));
     })();
 
     chrome.storage.local.get(null, async (storage) => {
@@ -116,7 +118,7 @@ function SweepTab() {
 
   if (!keys) return null;
 
-  return <SweepApp legacyKeys={keys} wallet={wallet} sweepOnly />;
+  return <SweepApp legacyKeys={keys} wallet={wallet} sweepOnly opnsOverlay={opnsOverlay} />;
 }
 
 const root = document.getElementById('root');

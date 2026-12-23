@@ -104,6 +104,16 @@ export const colorOverlayDefaultOf = (chain: WalletChain): string | undefined =>
   chain === 'test' ? TESTNET_COLOR_OVERLAY_URL : COLOR_OVERLAY_URL;
 
 /**
+ * OpNS name overlay, per chain: where received and swept names are checked and
+ * submitted. None runs on testnet: undefined there, so name notices stay in the
+ * mailbox and swept names are left where they are.
+ */
+export const OPNS_OVERLAY_URL = 'https://names.shruggr.cloud';
+
+export const opnsOverlayOf = (chain: WalletChain): string | undefined =>
+  chain === 'test' ? undefined : OPNS_OVERLAY_URL;
+
+/**
  * Open Exchange, per chain: where the wallet quotes and runs 1Color swaps
  * (`@dcasegr/amm-client`). The same origin as the token overlay. Undefined
  * means no swap UI on that chain.
