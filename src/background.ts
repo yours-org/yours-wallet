@@ -1,5 +1,4 @@
 /* global chrome */
-import { onlyKnownRequestFields } from './utils/knownRequestFields';
 import { RequestParams, ResponseEventDetail, YoursEventName } from './inject';
 import { CWIEventName } from './cwi';
 import type {
@@ -2759,8 +2758,7 @@ if (isInServiceWorker) {
       const usesSendAllSentinel = message.params.outputs?.some((o) => o.satoshis === 2099999999999999) === true;
       const signer = isAdmin && usesSendAllSentinel && accountContext?.baseWallet ? accountContext.baseWallet : w;
 
-      const params = isAdmin ? message.params : onlyKnownRequestFields('createAction', message.params);
-      const result = await signer.createAction(params, message.originator);
+      const result = await signer.createAction(message.params, message.originator);
       console.log('[createAction] Success');
       sendResponse({
         type: CWIEventName.CREATE_ACTION,
@@ -2790,9 +2788,7 @@ if (isInServiceWorker) {
       const w = await ensureWallet();
       await ensureUsbSeen('sign a transaction', message.originator);
 
-      const params =
-        message.originator === ADMIN_ORIGINATOR ? message.params : onlyKnownRequestFields('signAction', message.params);
-      const result = await w.signAction(params, message.originator);
+      const result = await w.signAction(message.params, message.originator);
       console.log('[signAction] Success', result?.txid ? `txid=${result.txid}` : '');
       sendResponse({
         type: CWIEventName.SIGN_ACTION,

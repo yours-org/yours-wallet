@@ -19,6 +19,7 @@ import type { Keys } from './utils/keys';
 import { initSyncContext, type SyncContext } from './initSyncContext';
 import { refileLegacyBaskets } from './services/legacyBaskets';
 import { reconcileStorage, requestUsbFullPass } from './services/storageReconcileBackground';
+import { AppPermissionsManager } from './services/appPermissions';
 import { showOneSatPrompt } from './services/oneSatPrompt';
 
 // Admin originator for the extension (bypasses all permission checks). The bare
@@ -256,11 +257,12 @@ export const initWallet = async (
 
   // 5. Wrap with permissions manager for external app access control.
   // Grants persist in IndexedDB (off-chain) via LocalWalletPermissionsManager.
-  const wallet = new LocalWalletPermissionsManager(
+  const wallet = new AppPermissionsManager(
     baseWallet,
     ADMIN_ORIGINATOR,
     { permissionModules: assetModules },
     { store: permissionStore },
+    showOneSatPrompt,
   );
 
   // 5. Initialize sync context (derives addresses, creates services, queue, addressManager).
