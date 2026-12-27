@@ -1,5 +1,6 @@
-const record = (value: unknown): Record<string, unknown> | null =>
-  typeof value === 'object' && value !== null && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
+/** Any object, a list included: a list can carry named fields too. */
+const fieldsOf = (value: unknown): Record<string, unknown> | null =>
+  typeof value === 'object' && value !== null ? (value as Record<string, unknown>) : null;
 
 /**
  * The request fields BRC-100 defines. Only these are handed on from an app.
@@ -53,7 +54,7 @@ const pick = (source: Record<string, unknown>, keys: readonly string[]): Record<
 const pickEach = (value: unknown, keys: readonly string[]): unknown =>
   Array.isArray(value)
     ? value.map((item) => {
-        const fields = record(item);
+        const fields = fieldsOf(item);
         return fields ? pick(fields, keys) : item;
       })
     : value;
@@ -65,18 +66,18 @@ const pickEach = (value: unknown, keys: readonly string[]): unknown =>
  */
 export function onlyKnownRequestFields<T>(method: string, args: T): T {
   const known = KNOWN_REQUEST_FIELDS[method];
-  const top = record(args);
+  const top = fieldsOf(args);
   if (!(known && top)) return args;
   const next = pick(top, known.top);
   for (const [field, keys] of Object.entries(known.nested))
     if (field in next) next[field] = pickEach(next[field], keys);
-  const options = record(next.options);
+  const options = fieldsOf(next.options);
   if (options) next.options = pick(options, KNOWN_OPTION_FIELDS[method] ?? []);
-  const spends = record(next.spends);
+  const spends = fieldsOf(next.spends);
   if (spends && known.spends) {
     next.spends = Object.fromEntries(
       Object.entries(spends).map(([index, spend]) => {
-        const fields = record(spend);
+        const fields = fieldsOf(spend);
         return [index, fields ? pick(fields, known.spends ?? []) : spend];
       }),
     );

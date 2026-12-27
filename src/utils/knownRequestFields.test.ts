@@ -82,4 +82,30 @@ describe('only the known request fields are handed on', () => {
     });
     assert.equal(onlyKnownRequestFields('listOutputs', request), request);
   });
+
+  it('reads a list in place of an object by its known fields too', () => {
+    const list = (fields: object) => Object.assign([], fields);
+    const next: Any = onlyKnownRequestFields('createAction', {
+      description: 'a payment',
+      inputs: [list({ outpoint: `${'ab'.repeat(32)}.0`, extra: 1 })],
+      outputs: Object.assign([list({ satoshis: 1, extra: 1 })], { extra: 1 }),
+      options: list({ noSend: true, extra: 1 }),
+    });
+    assert.deepEqual(next, {
+      description: 'a payment',
+      inputs: [{ outpoint: `${'ab'.repeat(32)}.0` }],
+      outputs: [{ satoshis: 1 }],
+      options: { noSend: true },
+    });
+    const signed: Any = onlyKnownRequestFields('signAction', {
+      reference: 'cmVm',
+      spends: [list({ unlockingScript: '00', extra: 1 })],
+      options: list({ noSend: true, extra: 1 }),
+    });
+    assert.deepEqual(signed, {
+      reference: 'cmVm',
+      spends: { 0: { unlockingScript: '00' } },
+      options: { noSend: true },
+    });
+  });
 });
