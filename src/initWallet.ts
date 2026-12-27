@@ -19,11 +19,12 @@ import type { Keys } from './utils/keys';
 import { initSyncContext, type SyncContext } from './initSyncContext';
 import { refileLegacyBaskets } from './services/legacyBaskets';
 import { reconcileStorage, requestUsbFullPass } from './services/storageReconcileBackground';
+import { AppPermissionsManager } from './services/appPermissions';
 import { showOneSatPrompt } from './services/oneSatPrompt';
 
 // Admin originator for the extension (bypasses all permission checks). The bare
 // extension ID, as ChromeCWI sends it: toolbox permission checks reject a URL
-// scheme, and no web page host can take this form.
+// scheme. The background accepts it from the extension only.
 export const ADMIN_ORIGINATOR = chrome.runtime.id;
 
 /**
@@ -256,11 +257,12 @@ export const initWallet = async (
 
   // 5. Wrap with permissions manager for external app access control.
   // Grants persist in IndexedDB (off-chain) via LocalWalletPermissionsManager.
-  const wallet = new LocalWalletPermissionsManager(
+  const wallet = new AppPermissionsManager(
     baseWallet,
     ADMIN_ORIGINATOR,
     { permissionModules: assetModules },
     { store: permissionStore },
+    showOneSatPrompt,
   );
 
   // 5. Initialize sync context (derives addresses, creates services, queue, addressManager).
