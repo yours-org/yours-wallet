@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import type { PromptRequest } from '@1sat/permission-module';
 import { InMemoryPermissionStore } from '@1sat/wallet';
 import type { CreateActionArgs, CreateSignatureArgs, WalletInterface, WalletProtocol } from '@bsv/sdk';
-import { AppPermissionsManager, isItemKeyProtocol, namesEachItemOnce } from './appPermissions';
+import { AppPermissionsManager, isItemKeyProtocol, isPageOriginator, namesEachItemOnce } from './appPermissions';
 
 const ADMIN = 'admin-originator';
 const APP = 'app.example';
@@ -41,6 +41,14 @@ const request = (protocolID: WalletProtocol): CreateSignatureArgs => ({
   keyID: '1sat 0',
   counterparty: 'self',
   hashToDirectlySign: Array(32).fill(7),
+});
+
+test('a page is known by its own host, and never as the wallet', () => {
+  expect(isPageOriginator('app.example', 'https://app.example', ADMIN)).toBe(true);
+  expect(isPageOriginator('app.example:8080', 'http://app.example:8080', ADMIN)).toBe(true);
+  expect(isPageOriginator('other.example', 'https://app.example', ADMIN)).toBe(false);
+  expect(isPageOriginator(ADMIN, `http://${ADMIN}`, ADMIN)).toBe(false);
+  expect(isPageOriginator(`${ADMIN}:8080`, `http://${ADMIN}:8080`, ADMIN)).toBe(false);
 });
 
 describe('a signature with an item key', () => {

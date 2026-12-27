@@ -24,7 +24,7 @@ import { showOneSatPrompt } from './services/oneSatPrompt';
 
 // Admin originator for the extension (bypasses all permission checks). The bare
 // extension ID, as ChromeCWI sends it: toolbox permission checks reject a URL
-// scheme, and no web page host can take this form.
+// scheme. The background accepts it from the extension only.
 export const ADMIN_ORIGINATOR = chrome.runtime.id;
 
 /**

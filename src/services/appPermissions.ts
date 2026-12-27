@@ -5,6 +5,12 @@ import type { CreateActionArgs, CreateSignatureArgs } from '@bsv/sdk';
 
 type ManagerArgs = ConstructorParameters<typeof LocalWalletPermissionsManager>;
 
+/** True when a page names itself by its own host. The admin originator belongs to the wallet. */
+export const isPageOriginator = (originator: string, origin: string, admin: string): boolean => {
+  const { host, hostname } = new URL(origin);
+  return originator === host && hostname !== admin;
+};
+
 /** Names of the protocols whose keys hold items. */
 const ITEM_KEY_PROTOCOLS: readonly string[] = [ONESAT_PROTOCOL[1], LEGACY_ONESAT_PROTOCOL[1]];
 

@@ -47,6 +47,7 @@ import {
 } from './services/oneSatPrompt';
 import type { PromptKind, UsbCheckRequest } from './promptProtocol';
 import { ADMIN_ORIGINATOR, initWallet, openAccountStorageForBackup, type AccountContext } from './initWallet';
+import { isPageOriginator } from './services/appPermissions';
 import { chainOf, HOSTED_YOURS_IMAGE } from './utils/constants';
 import { WalletBackupService } from './backup/WalletBackupService';
 import { repairStaleAccounts, usbRekey, type UsbRekeyRequest } from './services/usbRekeyBackground';
@@ -833,8 +834,7 @@ if (isInServiceWorker) {
     // Cross-validate originator against sender.origin for external messages
     if (!isFromExtension && message.originator && sender.origin) {
       try {
-        const senderHost = new URL(sender.origin).host;
-        if (message.originator !== senderHost) {
+        if (!isPageOriginator(message.originator, sender.origin, ADMIN_ORIGINATOR)) {
           sendResponse({ type: message.action, success: false, error: 'Origin mismatch' });
           return true;
         }
