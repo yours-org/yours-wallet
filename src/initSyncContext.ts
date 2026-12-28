@@ -7,9 +7,9 @@
  */
 
 import type { WalletInterface } from '@bsv/sdk';
-import { OneSatServices, AddressManager } from '@1sat/wallet-browser';
+import { OneSatServices, AddressManager, type AddressDerivation } from '@1sat/wallet-browser';
 import { endpointsOf } from './utils/constants';
-import { deriveDepositAddresses } from '@1sat/actions';
+import { deriveDepositAddresses, SYNC_PROTOCOLS } from '@1sat/actions';
 
 export interface SyncContextOptions {
   /** Underlying BRC-100 wallet (not the WPM wrapper). */
@@ -32,15 +32,21 @@ export interface SyncContext {
  *
  * Defers to `@1sat/actions` `deriveDepositAddresses` so the wallet's
  * receive address matches what dApps compute through the same SDK action.
+ * Derivations follow the SDK sync order: the current default comes first,
+ * while previous protocols remain in the map for ownership lookup.
  */
 export async function initSyncContext(options: SyncContextOptions): Promise<SyncContext> {
   const { wallet, chain, maxKeyIndex } = options;
   const services = new OneSatServices(chain, endpointsOf(chain).services);
 
-  const { derivations } = await deriveDepositAddresses.execute(
-    { wallet, services, chain, isBaseWallet: true },
-    { startIndex: 0, count: maxKeyIndex + 1 },
-  );
+  const derivations: AddressDerivation[] = [];
+  for (const protocolID of SYNC_PROTOCOLS) {
+    const derived = await deriveDepositAddresses.execute(
+      { wallet, services, chain, isBaseWallet: true },
+      { startIndex: 0, count: maxKeyIndex + 1, protocolID },
+    );
+    derivations.push(...derived.derivations);
+  }
 
   return {
     services,
