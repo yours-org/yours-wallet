@@ -24,6 +24,8 @@ export type UnlockWalletProps = {
 };
 
 const USB_PROBE_INTERVAL_MS = 2000;
+/** A saved handle Chrome never answers for: the fix is a fresh pick, so every message points there. */
+const STALL_TEXT = 'Chrome isn’t answering for your USB key';
 
 /**
  * The action popup closes on any focus change and Chrome drops drive grants
@@ -170,7 +172,7 @@ export const UnlockWallet = (props: UnlockWalletProps) => {
         if (latest?.status !== 'ok') {
           // Missing key is not a wrong password: shake, say so, and leave the password alone.
           // Still 'permission' after a request means Chrome had no drive to grant: it is not plugged in.
-          failUnlock('Insert your USB key');
+          failUnlock(latest?.status === 'stalled' ? `${STALL_TEXT}. Use Find my USB key.` : 'Insert your USB key');
           return;
         }
         material = { master: latest.master };
@@ -261,7 +263,7 @@ export const UnlockWallet = (props: UnlockWalletProps) => {
         <span>Chrome needs access to your USB key</span>
       ) : (
         <>
-          <span>Insert your USB key</span>
+          <span>{probe.status === 'stalled' ? STALL_TEXT : 'Insert your USB key'}</span>
           <span className="flex items-center gap-3">
             {IN_STANDALONE_WINDOW && (
               <button type="button" className={linkClass} style={linkStyle} onClick={() => void findKeyInline()}>
@@ -295,7 +297,7 @@ export const UnlockWallet = (props: UnlockWalletProps) => {
     usbEnabled &&
     !IN_STANDALONE_WINDOW &&
     !recoveryMode &&
-    (probe?.status === 'no-handles' || (probe?.status === 'permission' && grantFailed));
+    (probe?.status === 'no-handles' || probe?.status === 'stalled' || (probe?.status === 'permission' && grantFailed));
 
   // Two clicks by design: "Allow USB access" gets Chrome's grant (a gesture is
   // required, and the button says what is actually happening), then the

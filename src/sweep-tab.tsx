@@ -3,12 +3,10 @@ import process from 'process';
 import { useState, useEffect } from 'react';
 import ReactDOM from 'react-dom/client';
 import { SweepApp, configureServices, type LegacyKeys } from '@1sat/sweep-ui';
-import { createChromeCWI, OneSatServices } from '@1sat/wallet-browser';
-import { createContext } from '@1sat/actions';
-import { chainOf, endpointsOf } from './utils/constants';
+import { createChromeCWI } from '@1sat/wallet-browser';
+import { chainOf, endpointsOf, opnsOverlayOf } from './utils/constants';
 import { NetWork } from './services/types/provider.types';
 import { decrypt } from './utils/crypto';
-import { cancelOwnedOrdLockListings } from './utils/cancelOrdLockListings';
 import './sweep-tab.css';
 
 global.Buffer = Buffer;
@@ -19,6 +17,7 @@ function SweepTab() {
   const [keys, setKeys] = useState<LegacyKeys | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [opnsOverlay, setOpnsOverlay] = useState<string | undefined>();
   const [wallet] = useState(() => createChromeCWI());
 
   useEffect(() => {
@@ -28,6 +27,7 @@ function SweepTab() {
       const accounts = stored.accounts as Record<string, { network?: NetWork }> | undefined;
       const chain = chainOf(selected && accounts ? accounts[selected]?.network : undefined);
       configureServices(endpointsOf(chain).services);
+      setOpnsOverlay(opnsOverlayOf(chain));
     })();
 
     chrome.storage.local.get(null, async (storage) => {
@@ -88,35 +88,6 @@ function SweepTab() {
     });
   }, []);
 
-  // OPL-4696: cancel wallet-owned OrdLock listings once when sweep tab unlocks.
-  // Hooks must run unconditionally (before early returns).
-  useEffect(() => {
-    if (loading || error || !keys) return;
-    let cancelled = false;
-    (async () => {
-      try {
-        const stored = await chrome.storage.local.get(['accounts', 'selectedAccount']);
-        const selected = stored.selectedAccount as string | undefined;
-        const accounts = stored.accounts as Record<string, { network?: NetWork }> | undefined;
-        const chain = chainOf(selected && accounts ? accounts[selected]?.network : undefined);
-        const services = new OneSatServices(chain, endpointsOf(chain).services);
-        const apiContext = createContext(wallet, { chain, services, isBaseWallet: false });
-        if (cancelled) return;
-        const res = await cancelOwnedOrdLockListings(apiContext, {
-          sessionKey: 'sweep-tab-load',
-        });
-        if (res.cancelled > 0) {
-          console.log('[sweep-tab] auto-cancelled OrdLock listings', res);
-        }
-      } catch (err) {
-        console.warn('[sweep-tab] OrdLock auto-cancel failed (continuing)', err);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [loading, error, keys, wallet]);
-
   if (loading) {
     return (
       <div
@@ -147,7 +118,7 @@ function SweepTab() {
 
   if (!keys) return null;
 
-  return <SweepApp legacyKeys={keys} wallet={wallet} sweepOnly />;
+  return <SweepApp legacyKeys={keys} wallet={wallet} sweepOnly opnsOverlay={opnsOverlay} />;
 }
 
 const root = document.getElementById('root');

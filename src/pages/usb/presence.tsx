@@ -51,7 +51,7 @@ export const useStickProbe = (usbSecurity: UsbSecurity, onOk: (probe: PresentSti
         onOkRef.current(result);
         return;
       }
-      if (result.status === 'absent' || result.status === 'no-handles') {
+      if (result.status === 'absent' || result.status === 'no-handles' || result.status === 'stalled') {
         timer = window.setTimeout(run, RETRY_MS);
       }
     };
@@ -112,7 +112,8 @@ export const useStickProbe = (usbSecurity: UsbSecurity, onOk: (probe: PresentSti
 /** Presence UI without the recovery-code alternative. */
 const PresenceBody = ({ probe, busy, error, allowAccess, findKey }: ReturnType<typeof useStickProbe>) => {
   const { theme } = useTheme();
-  const waiting = probe === null || probe.status === 'absent' || probe.status === 'no-handles';
+  const waiting =
+    probe === null || probe.status === 'absent' || probe.status === 'no-handles' || probe.status === 'stalled';
   return (
     <>
       <div
@@ -129,7 +130,9 @@ const PresenceBody = ({ probe, busy, error, allowAccess, findKey }: ReturnType<t
                 ? 'Checking for your USB key…'
                 : probe.status === 'permission'
                   ? 'Allow Chrome to read your USB key'
-                  : 'Insert a registered USB key'}
+                  : probe.status === 'stalled'
+                    ? 'Chrome isn’t answering for your USB key. Use Find my USB key.'
+                    : 'Insert a registered USB key'}
             </span>
           </>
         )}

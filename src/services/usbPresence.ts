@@ -89,7 +89,8 @@ export const checkUsbPresence = async (chromeStorageService: ChromeStorageServic
   if (await isUsbRecoverySession()) return 'present';
   const probe = await probeSticks(usbSecurity);
   if (probe.status === 'ok') return 'present';
-  if (probe.status === 'permission') return 'permission';
+  // A stall says nothing about the drive, so like 'permission' it never counts toward locking.
+  if (probe.status === 'permission' || probe.status === 'stalled') return 'permission';
   return 'absent';
 };
 
@@ -137,6 +138,9 @@ export const confirmUsbForApproval = async (
     consecutiveFailures = 0;
     await markUsbSeen();
     return { ok: true };
+  }
+  if (probe.status === 'stalled') {
+    return { ok: false, message: 'Chrome isn’t answering for your USB key. Open the wallet and use Find my USB key.' };
   }
   return { ok: false, message: USB_KEY_ABSENT_MESSAGE };
 };

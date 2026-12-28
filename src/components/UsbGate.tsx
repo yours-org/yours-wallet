@@ -128,6 +128,9 @@ export const UsbGate = ({ children }: { children: ReactNode }) => {
   }
 
   const noHandles = probe.status === 'no-handles';
+  const stalled = probe.status === 'stalled';
+  // Both are fixed the same way: a fresh pick in the USB window replaces whatever is saved.
+  const needsPick = noHandles || stalled;
 
   const contrast = theme.color.global.contrast;
   const gray = theme.color.global.gray;
@@ -143,9 +146,19 @@ export const UsbGate = ({ children }: { children: ReactNode }) => {
     >
       <Usb size={32} style={{ color: gray }} />
       <div>
-        <p className="text-base font-bold m-0">{noHandles ? 'Register a USB key' : 'Confirm your USB key'}</p>
+        <p className="text-base font-bold m-0">
+          {noHandles
+            ? 'Register a USB key'
+            : stalled
+              ? 'Chrome isn’t answering for your USB key'
+              : 'Confirm your USB key'}
+        </p>
         <p className="text-xs m-0 mt-1" style={{ color: gray }}>
-          {noHandles ? 'No USB key is set up on this computer yet.' : 'Chrome needs access to read it.'}
+          {noHandles
+            ? 'No USB key is set up on this computer yet.'
+            : stalled
+              ? 'Pick the drive again and Chrome will read it fresh.'
+              : 'Chrome needs access to read it.'}
         </p>
       </div>
       <motion.div
@@ -157,7 +170,7 @@ export const UsbGate = ({ children }: { children: ReactNode }) => {
         <button
           type="button"
           disabled={busy}
-          onClick={() => (noHandles ? void openUsbWindow('repick') : void allow())}
+          onClick={() => (needsPick ? void openUsbWindow('repick') : void allow())}
           className="relative inline-flex items-center justify-center w-full font-bold text-sm rounded-xl h-10 px-4 outline-none select-none cursor-pointer border-none disabled:opacity-50 gap-2"
           style={{
             backgroundColor: theme.color.global.walletBackground,
@@ -170,7 +183,7 @@ export const UsbGate = ({ children }: { children: ReactNode }) => {
               <Loader2 size={15} className="animate-spin" />
               Checking...
             </>
-          ) : noHandles ? (
+          ) : needsPick ? (
             'Find my USB key'
           ) : (
             'Allow USB access'
