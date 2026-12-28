@@ -5,17 +5,17 @@
     "": {
       "name": "yours-wallet",
       "dependencies": {
-        "@1sat/actions": "0.5.0",
-        "@1sat/client": "0.2.2",
-        "@1sat/connect": "0.1.5",
-        "@1sat/permission-module": "0.2.1",
-        "@1sat/permission-module-ui": "0.2.1",
-        "@1sat/sweep-ui": "0.2.2",
-        "@1sat/templates": "0.1.4",
-        "@1sat/types": "0.3.0",
-        "@1sat/utils": "0.1.4",
-        "@1sat/wallet": "0.1.6",
-        "@1sat/wallet-browser": "0.1.5",
+        "@1sat/actions": "0.7.0",
+        "@1sat/client": "0.2.4",
+        "@1sat/connect": "0.1.7",
+        "@1sat/permission-module": "0.2.4",
+        "@1sat/permission-module-ui": "0.2.4",
+        "@1sat/sweep-ui": "0.2.5",
+        "@1sat/templates": "0.1.5",
+        "@1sat/types": "0.4.0",
+        "@1sat/utils": "0.1.5",
+        "@1sat/wallet": "0.1.8",
+        "@1sat/wallet-browser": "0.1.7",
         "@bsv/color-permission-module": "npm:@bopen-io/color-permission-module@0.2.3",
         "@bsv/sdk": "^4.3.0",
         "@bsv/templates": "^2.4.0",
@@ -83,41 +83,41 @@
     },
   },
   "overrides": {
-    "@1sat/actions": "0.5.0",
-    "@1sat/client": "0.2.2",
-    "@1sat/templates": "0.1.4",
-    "@1sat/types": "0.3.0",
-    "@1sat/utils": "0.1.4",
-    "@1sat/wallet": "0.1.6",
+    "@1sat/actions": "0.7.0",
+    "@1sat/client": "0.2.4",
+    "@1sat/templates": "0.1.5",
+    "@1sat/types": "0.4.0",
+    "@1sat/utils": "0.1.5",
+    "@1sat/wallet": "0.1.8",
     "@bsv/color-permission-module": "npm:@bopen-io/color-permission-module@0.2.3",
     "@bsv/sdk": "^4.3.0",
     "@bsv/templates": "^2.4.0",
     "@bsv/wallet-toolbox-client": "2.19.1",
   },
   "packages": {
-    "@1sat/actions": ["@1sat/actions@0.5.0", "", { "dependencies": { "@1sat/client": "0.2.2", "@1sat/templates": "0.1.4", "@1sat/types": "0.3.0", "@1sat/utils": "0.1.4", "@1sat/wallet": "0.1.5", "@bsv/color-permission-module": "npm:@bopen-io/color-permission-module@0.2.3", "@bsv/message-box-client": "^2.8.0", "@ipld/dag-cbor": "^11.0.0", "xdelta3-wasm": "^1.0.0" }, "peerDependencies": { "@bsv/sdk": "^4.2.1" } }, "sha512-OqPQnk7BMfPMldfDbAKRTB6emHFxm6G5K9KtpwyGwzkRs1NYQzE2XcZABcE1f2+u6p8stW0MqRN2vs4+mllVvA=="],
+    "@1sat/actions": ["@1sat/actions@0.7.0", "", { "dependencies": { "@1sat/client": "0.2.4", "@1sat/templates": "0.1.5", "@1sat/types": "0.4.0", "@1sat/utils": "0.1.5", "@1sat/wallet": "0.1.8", "@bsv/color-permission-module": "npm:@bopen-io/color-permission-module@0.2.3", "@bsv/message-box-client": "^2.8.0", "@ipld/dag-cbor": "^11.0.0", "xdelta3-wasm": "^1.0.0" }, "peerDependencies": { "@bsv/sdk": "^4.2.1" } }, "sha512-pVxTRBjMekRtsAPL/CY1Bvl/bGwlbGf5MS1iKHwYepIegvUht11S93A59VR1YhY0OHLtvaabNgPMMW2DDgpjLA=="],
 
-    "@1sat/client": ["@1sat/client@0.2.2", "", { "dependencies": { "@1sat/types": "0.3.0", "@bsv/wallet-toolbox-client": "^2.18.2" }, "peerDependencies": { "@bsv/sdk": "^4.2.1" } }, "sha512-mYTgie7JI3FA5Nj198Q9JpG2n9bOeF3+3T2UThPcJu1c/0s/r+mzSATW8sVOT47d0Om63ejcQM0nc7s5vhG64g=="],
+    "@1sat/client": ["@1sat/client@0.2.4", "", { "dependencies": { "@1sat/types": "0.4.0", "@bsv/wallet-toolbox-client": "^2.18.2" }, "peerDependencies": { "@bsv/sdk": "^4.2.1" } }, "sha512-iHZ6iv0kn3zpFVoCdwLa+FRD/L0Vw2H9VglYPDedcHkA/QdIvyEnIDc1m8crzoY5moxUV31QKAfDYY1iUgVfxQ=="],
 
-    "@1sat/connect": ["@1sat/connect@0.1.5", "", { "dependencies": { "@1sat/wallet": "0.1.5", "@sigma-auth/better-auth-plugin": "^0.0.102", "better-auth": "^1.7.29", "eventemitter3": "^5.0.4" }, "peerDependencies": { "@bsv/sdk": "^4.2.1" } }, "sha512-7hd1xDfm5om08opLFKNtnh8KFBiTpe4GQIB8Ts4Tg6xJlvhkdHU6NPhelJHNmAzPMn2WsXhabCExylpKqxq7dQ=="],
+    "@1sat/connect": ["@1sat/connect@0.1.7", "", { "dependencies": { "@1sat/wallet": "0.1.8", "@sigma-auth/better-auth-plugin": "^0.0.102", "better-auth": "^1.7.29", "eventemitter3": "^5.0.4" }, "peerDependencies": { "@bsv/sdk": "^4.2.1" } }, "sha512-ru/1cVGil5o5JoOjjFWlUycAGtLAmgn3O9rtMUKuFz9QvPlQxp8e89TymnHdXzOkP8GZqO9E95qusLPd2F1m2g=="],
 
-    "@1sat/permission-module": ["@1sat/permission-module@0.2.1", "", { "dependencies": { "@1sat/actions": "0.5.0", "@1sat/templates": "0.1.4", "@1sat/types": "0.3.0", "@1sat/utils": "0.1.4", "@1sat/wallet": "0.1.5" }, "peerDependencies": { "@bsv/sdk": "^4.2.1" } }, "sha512-L1VB7nFdbqjJny+xgFd4f80VUJ98VnspTFR+BbnYMuuMqQH69eh3NRewu2ztHTP+7ZOHYXzrIwN6R9E2oRf3xA=="],
+    "@1sat/permission-module": ["@1sat/permission-module@0.2.4", "", { "dependencies": { "@1sat/actions": "0.7.0", "@1sat/templates": "0.1.5", "@1sat/types": "0.4.0", "@1sat/utils": "0.1.5", "@1sat/wallet": "0.1.8" }, "peerDependencies": { "@bsv/sdk": "^4.2.1" } }, "sha512-MGs9pSKQizcsaxM1zDoutZpLGHaxMBG/AegUuPVICxRBsF8al18rWJvBeX2mPvAWc0OBvWi+QTwWxOgufq0T9Q=="],
 
-    "@1sat/permission-module-ui": ["@1sat/permission-module-ui@0.2.1", "", { "dependencies": { "@1sat/permission-module": "0.2.1", "@1sat/types": "0.3.0" }, "peerDependencies": { "react": "^18.0.0 || ^19.0.0" } }, "sha512-srMR4SnPDW+Ii5lX1H7nLVNVfM/TM4E48YJQXBRieT+CNOz8g8An9kJRicZpy0PqjJRDTXihYkBdUIQRQbEUtQ=="],
+    "@1sat/permission-module-ui": ["@1sat/permission-module-ui@0.2.4", "", { "dependencies": { "@1sat/permission-module": "0.2.4", "@1sat/types": "0.4.0" }, "peerDependencies": { "react": "^18.0.0 || ^19.0.0" } }, "sha512-/SvytYZu84IGdOCHJan5QK1rVFEQSHfIJzUxOXRpddIjIn5pN0jZ17ubinW8929kwKl4u2cPfE9VfelUezVePQ=="],
 
-    "@1sat/sweep-ui": ["@1sat/sweep-ui@0.2.2", "", { "dependencies": { "@1sat/actions": "0.5.0", "@1sat/client": "0.2.2", "@1sat/connect": "0.1.5", "@1sat/types": "0.3.0", "@1sat/utils": "0.1.4", "bitcoin-backup": "^0.2.0", "class-variance-authority": "^0.7.1", "clsx": "^2.1.1", "lucide-react": "^1.86.0", "sonner": "^2.0.8", "tailwind-merge": "^3.7.3" }, "peerDependencies": { "@bsv/sdk": "^4.2.1", "react": "^18.0.0 || ^19.0.0" } }, "sha512-ekbpXRzOXHupHv7nkopRqEML8Z7CmpTLceo7KX4Y70K9foL/F0IIh/3kM3yEzYnebK7eMYWTSoQokgISuoyO1g=="],
+    "@1sat/sweep-ui": ["@1sat/sweep-ui@0.2.5", "", { "dependencies": { "@1sat/actions": "0.7.0", "@1sat/client": "0.2.4", "@1sat/connect": "0.1.7", "@1sat/types": "0.4.0", "@1sat/utils": "0.1.5", "bitcoin-backup": "^0.2.0", "class-variance-authority": "^0.7.1", "clsx": "^2.1.1", "lucide-react": "^1.86.0", "sonner": "^2.0.8", "tailwind-merge": "^3.7.3" }, "peerDependencies": { "@bsv/sdk": "^4.2.1", "react": "^18.0.0 || ^19.0.0" } }, "sha512-oFx/09jQEMAjOFEF+J1pzaeT0IdMzRrdEGCTnY3kSLw3PNQzzRB7c4UTx5ylkThmc5LFoWzaAANRQpJiqzyKQg=="],
 
-    "@1sat/templates": ["@1sat/templates@0.1.4", "", { "dependencies": { "@1sat/types": "0.3.0", "@ipld/dag-cbor": "^11.0.0", "cborg": "^7.0.0" }, "peerDependencies": { "@bsv/sdk": "^4.2.1" } }, "sha512-TLBsOUL4MnQMgB1Luf8CIjxWbiURLMU2v5wsGjgoPTxFkVH7CTUloWatKKQGNunbJ0wRugsuk8FDjtgxqDVE4g=="],
+    "@1sat/templates": ["@1sat/templates@0.1.5", "", { "dependencies": { "@1sat/types": "0.4.0", "@ipld/dag-cbor": "^11.0.0", "cborg": "^7.0.0" }, "peerDependencies": { "@bsv/sdk": "^4.2.1" } }, "sha512-jk4YZKrXQ2NyCqtqr8Z+IF3VmCRHUJ/3Mug4mEB9q9jxKtnRxhRK+PONN215IH/bgMGy7GJkvcDl0Nh9/t2Fag=="],
 
-    "@1sat/types": ["@1sat/types@0.3.0", "", { "peerDependencies": { "@bsv/sdk": "^4.2.1" } }, "sha512-jLlKIa1a0Vb53iDUL4Tsw2s6dcF0tGQB8XAMzWxOGCgsnsjDHrX+dVvtGPv5meUawNgzXB2hTNOcWgbwsFJ+4A=="],
+    "@1sat/types": ["@1sat/types@0.4.0", "", { "peerDependencies": { "@bsv/sdk": "^4.2.1" } }, "sha512-lp8eOshV2vznpnkladlapSyF4jHIN+RTjkWgMEdlZGo2eK5Hm6lFvzOfKjoql0cK64zQ5KLaa9UeRpGYOwHWFg=="],
 
-    "@1sat/utils": ["@1sat/utils@0.1.4", "", { "dependencies": { "@1sat/types": "0.3.0", "@ipld/dag-cbor": "^11.0.0", "image-meta": "^0.3.1" }, "peerDependencies": { "@bsv/sdk": "^4.2.1" } }, "sha512-hgIg6s6m/uwIFZq0HgZs/s/84WGDFiDi6FGC83KJK+Eag1/1FQq3zLuudmXki5OnTVjb5+CRehr9JTfdtCThJw=="],
+    "@1sat/utils": ["@1sat/utils@0.1.5", "", { "dependencies": { "@1sat/types": "0.4.0", "@ipld/dag-cbor": "^11.0.0", "image-meta": "^0.3.1" }, "peerDependencies": { "@bsv/sdk": "^4.2.1" } }, "sha512-aVZNL4W7qfxiOFSlu72vTxHGLOT7x+Lgkl9liLKQuOAfqvKSg0yFfzIwOP0j9zSqq8uwbelhZetF/dTOq59sLg=="],
 
     "@1sat/vault": ["@1sat/vault@0.0.3", "", {}, "sha512-YEqW0aP9KPlcqhzXaqgCcEUWYEuYO5apdkbwGZPFc7DMI6wP4e9OKa9pfjnYcVbOgg9kpBvEG0ka3W46xjgCLA=="],
 
-    "@1sat/wallet": ["@1sat/wallet@0.1.6", "", { "dependencies": { "@1sat/client": "0.2.2", "@1sat/templates": "0.1.4", "@1sat/types": "0.3.0", "@msgpack/msgpack": "^3.1.3", "fflate": "^0.8.3" }, "peerDependencies": { "@bsv/sdk": "^4.2.1", "@bsv/wallet-toolbox-client": "^2.18.2" } }, "sha512-kLwOj+ata9O5vEeSqCY+eWkAzNYpLpglj7zBGpFc2yuk5szOBZb9NOimGJUOr4PkG5MfSQsW82GU+I73nXqawQ=="],
+    "@1sat/wallet": ["@1sat/wallet@0.1.8", "", { "dependencies": { "@1sat/client": "0.2.4", "@1sat/templates": "0.1.5", "@1sat/types": "0.4.0", "@msgpack/msgpack": "^3.1.3", "fflate": "^0.8.3" }, "peerDependencies": { "@bsv/sdk": "^4.2.1", "@bsv/wallet-toolbox-client": "^2.18.2" } }, "sha512-ev+hBXS01YkPILwzqXp8j7Ac+TA5ihlc4idsNszX50g3h/R9MECusZLmsdiceWD1GmEG4Flr7Ae6w/cwKXOo3Q=="],
 
-    "@1sat/wallet-browser": ["@1sat/wallet-browser@0.1.5", "", { "dependencies": { "@1sat/wallet": "0.1.5" }, "peerDependencies": { "@1sat/client": "0.2.2", "@bsv/sdk": "^4.2.1", "@bsv/wallet-toolbox-client": "^2.18.2" } }, "sha512-eQjExo0vbITjza8jEpEQeHgtCrMFUBjZS1kcdyonvSQguEj1xnL8tpYt7DRPiIvydlv0SXvHNrgYa2fqvgvgXQ=="],
+    "@1sat/wallet-browser": ["@1sat/wallet-browser@0.1.7", "", { "dependencies": { "@1sat/wallet": "0.1.8" }, "peerDependencies": { "@1sat/client": "0.2.4", "@bsv/sdk": "^4.2.1", "@bsv/wallet-toolbox-client": "^2.18.2" } }, "sha512-2ytidFEIfijOwlLAG9vX0ILeRyXgK/654kiLzphFzmCfBK6KwQuNwFRV25houy8bA9LQVOcCJb5D1SL5RC2mlg=="],
 
     "@1sat/wallet-mac": ["@1sat/wallet-mac@0.0.5", "", { "dependencies": { "@1sat/vault": "0.0.8" }, "peerDependencies": { "@bsv/sdk": "^2.0.13" } }, "sha512-Lbp136t2RGPJwCdtyrPcLPxDeRV/W6jxVRNwERHHOJEbMz1oQ0a+rzdLSUIhSm4MXzbu+kemyEMZ8LT9M+UZbQ=="],
 

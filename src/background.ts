@@ -54,6 +54,7 @@ import {
   type AccountContext,
 } from './initWallet';
 import { chainOf, HOSTED_YOURS_IMAGE, swapExchangeOriginOf } from './utils/constants';
+import { isPageOriginator } from './utils/originator';
 import { createClient as createAmmClient } from '@dcasegr/amm-client';
 import { createSwapService, type SwapClient } from './services/swapBackground';
 import { SWAP_ACTIONS, SWAP_PROGRESS_EVENT, type SwapCandleTf, type SwapQuoteRequest } from './services/swapTypes';
@@ -981,8 +982,7 @@ if (isInServiceWorker) {
     // Cross-validate originator against sender.origin for external messages
     if (!isFromExtension && message.originator && sender.origin) {
       try {
-        const senderHost = new URL(sender.origin).host;
-        if (message.originator !== senderHost) {
+        if (!isPageOriginator(message.originator, sender.origin, ADMIN_ORIGINATOR)) {
           sendResponse({ type: message.action, success: false, error: 'Origin mismatch' });
           return true;
         }
